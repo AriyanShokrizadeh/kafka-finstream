@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: finance-config
+data:
+  KAFKA_BOOTSTRAP: kafka:9092
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: finance-db
+type: Opaque
+stringData:
+  DATABASE_URL: postgresql://finance:finance@postgres:5432/finance
+  POSTGRES_PASSWORD: finance
